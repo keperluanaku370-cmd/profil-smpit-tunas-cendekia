@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMP IT Tunas Cendekia Mataram — Profil, Eskul, Kalender & Lokasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0c2444;
+      --navy-deep: #061428;
+      --emerald: #0f4c3a;
+      --emerald-dark: #083124;
+      --gold: #d4a437;
+      --gold-light: #f5d87e;
+      --cream: #fcf8ee;
+      --cream-card: #fffdf8;
+      --text-dark: #132238;
+      --text-muted: #52637a;
+      --border-gold: rgba(212, 164, 55, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at top, #163c6b 0%, var(--navy-deep) 60%, #030914 100%);
+      color: var(--text-dark);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(6, 20, 40, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 164, 55, 0.35);
+      padding: 10px 16px;
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--gold-light);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+    }
+
+    .brand-logo-wrap {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--navy-deep);
+      font-family: 'Cinzel', serif;
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1.5px solid #fff;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      color: #c8d5e8;
+    }
+
+    .nav-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2eaf6;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-light);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--navy-deep);
+      border-color: var(--gold);
+    }
+
+    .tab-btn.lokasi-direct {
+      background: linear-gradient(135deg, var(--emerald-dark), var(--emerald));
+      color: var(--gold-light);
+      border-color: var(--gold);
+    }
+
+    /* Container & Views */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 22px 16px 42px;
+    }
+
+    .view-section {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel {
+      background: var(--cream-card);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 26px;
+      padding: 24px 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 720px) {
+      .panel {
+        padding: 32px 34px;
+      }
+    }
+
+    .sec-tag {
+      display: inline-block;
+      background: rgba(15, 76, 58, 0.12);
+      color: var(--emerald-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .sec-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.35rem, 3.2vw, 1.85rem);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .sec-sub {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+    }
+
+    /* Buttons */
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--navy-deep);
+      border: none;
+      text-decoration: none;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.88rem;
+      padding: 11px 20px;
+      border-radius: 14px;
+      box-shadow: 0 8px 18px rgba(212, 164, 55, 0.32);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      text-decoration: none;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      padding: 10px 18px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* PROFIL SEKOLAH */
+    .profil-hero-banner {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      min-height: 310px;
+      display: flex;
+      align-items: flex-end;
+      border: 2px solid var(--gold);
+      margin-bottom: 22px;
+    }
+
+    .profil-hero-banner img.school-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profil-hero-shade {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 28px 22px;
+      background: linear-gradient(180deg, rgba(6, 20, 40, 0.15) 0%, rgba(6, 20, 40, 0.9) 100%);
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .profil-logo-big {
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      border: 2.5px solid #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cinzel', serif;
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .profil-logo-big img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profil-hero-text h1 {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.45rem, 3.8vw, 2.15rem);
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .profil-hero-text p {
+      font-size: 0.92rem;
+      color: #e5eef9;
+      max-width: 680px;
+    }
+
+    .profil-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 760px) {
+      .profil-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+    }
+
+    .info-box {
+      background: #fff;
+      border: 1px solid rgba(12, 36, 68, 0.14);
+      border-radius: 18px;
+      padding: 18px 20px;
+    }
+
+    .info-box h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .info-box p, .info-box li {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .info-box ul {
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .quick-nav-cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 720px) {
+      .quick-nav-cards {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .quick-card {
+      background: #fff;
+      border: 1.5px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 16px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(12, 36, 68, 0.1);
+    }
+
+    .quick-card .qc-icon {
+      font-size: 1.65rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .quick-card strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.92rem;
+    }
+
+    .quick-card span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ESKUL GRID & DETAIL */
+    .eskul-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .eskul-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 920px) {
+      .eskul-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .eskul-card {
+      background: #fff;
+      border: 1.5px solid rgba(12, 36, 68, 0.15);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .eskul-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 12px 26px rgba(12, 36, 68, 0.14);
+    }
+
+    .eskul-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: #e9eef5;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .eskul-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .eskul-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(6, 20, 40, 0.85);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+    }
+
+    .eskul-body {
+      padding: 15px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .eskul-body h3 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .eskul-body p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+
+    .eskul-cta-text {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--emerald-dark);
+    }
+
+    /* GALERI KEGIATAN + TAMBAH FOTO TANPA KODING */
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .add-photo-box {
+      background: #fff;
+      border: 1.5px dashed var(--gold);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 20px;
+      display: none;
+    }
+
+    .add-photo-box.open {
+      display: block;
+    }
+
+    .form-2col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 680px) {
+      .form-2col {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(12, 36, 68, 0.2);
+      font-family: inherit;
+      font-size: 0.86rem;
+      background: #fff;
+      color: var(--text-dark);
+    }
+
+    .photo-card {
+      background: #fff;
+      border: 1px solid rgba(12, 36, 68, 0.15);
+      border-radius: 18px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .del-mini-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(165, 29, 42, 0.9);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* KALENDER JADWAL SEKOLAH */
+    .cal-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 820px) {
+      .cal-layout {
+        grid-template-columns: 1.25fr 0.85fr;
+      }
+    }
+
+    .cal-box {
+      background: #fff;
+      border: 1.5px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 18px;
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .cal-month-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .cal-nav-btn {
+      background: var(--navy);
+      color: var(--gold-light);
+      border: none;
+      border-radius: 10px;
+      padding: 6px 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cal-weekdays, .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .cal-weekdays div {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding-bottom: 6px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      border: 1px solid rgba(12, 36, 68, 0.1);
+      background: #fafbfd;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      border: none;
+      cursor: default;
+    }
+
+    .cal-day.has-event {
+      background: rgba(15, 76, 58, 0.12);
+      border-color: var(--emerald);
+      color: var(--emerald-dark);
+    }
+
+    .cal-day.has-event::after {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-top: 2px;
+    }
+
+    .cal-day.selected {
+      background: var(--navy);
+      color: var(--gold-light);
+      border-color: var(--gold);
+    }
+
+    .agenda-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .agenda-card {
+      background: #fff;
+      border-left: 4px solid var(--gold);
+      border-top: 1px solid rgba(12, 36, 68, 0.12);
+      border-right: 1px solid rgba(12, 36, 68, 0.12);
+      border-bottom: 1px solid rgba(12, 36, 68, 0.12);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .agenda-date {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      margin-bottom: 2px;
+    }
+
+    .agenda-card h4 {
+      font-size: 0.95rem;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .agenda-card p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* BIAYA & LOKASI */
+    .fee-item {
+      background: #fff;
+      border: 1px solid rgba(12, 36, 68, 0.14);
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .fee-price {
+      font-weight: 800;
+      color: var(--emerald-dark);
+      background: rgba(15, 76, 58, 0.1);
+      border: 1px solid rgba(15, 76, 58, 0.22);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    .fee-total-bar {
+      background: linear-gradient(135deg, var(--navy), #143663);
+      color: #fff;
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .map-embed-wrap {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      margin-top: 14px;
+      background: #e9eef5;
+    }
+
+    .map-embed-wrap iframe {
+      width: 100%;
+      height: 340px;
+      border: 0;
+      display: block;
+    }
+
+    /* MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(4, 13, 27, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      background: #fffdf8;
+      border: 2px solid var(--gold);
+      border-radius: 24px;
+      padding: 22px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      border: none;
+      background: rgba(12, 36, 68, 0.1);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .eskul-detail-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-gold);
+    }
+
+    .detail-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .detail-pill {
+      background: #fff;
+      border: 1px solid rgba(12, 36, 68, 0.14);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+    }
+
+    .detail-pill strong {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--emerald-dark);
+      text-transform: uppercase;
+    }
+
+    footer {
+      text-align: center;
+      color: #b8c7dc;
+      font-size: 0.8rem;
+      padding: 10px 16px 34px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigasi Atas -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <button type="button" class="brand" onclick="switchView('profil')">
+        <div class="brand-logo-wrap" id="navLogoWrap">TC</div>
+        <div class="brand-text">
+          <strong>SMP IT TUNAS CENDEKIA</strong>
+          <span>Mataram, Nusa Tenggara Barat</span>
+        </div>
+      </button>
+
+      <div class="nav-tabs">
+        <button type="button" class="tab-btn active" data-view="profil" onclick="switchView('profil')">Profil</button>
+        <button type="button" class="tab-btn" data-view="eskul" onclick="switchView('eskul')">Eskul</button>
+        <button type="button" class="tab-btn" data-view="kegiatan" onclick="switchView('kegiatan')">Foto Kegiatan</button>
+        <button type="button" class="tab-btn" data-view="kalender" onclick="switchView('kalender')">Kalender</button>
+        <button type="button" class="tab-btn" data-view="biaya" onclick="switchView('biaya')">Biaya</button>
+        <button type="button" class="tab-btn lokasi-direct" data-view="lokasi" onclick="openLocationView()">📍 Lokasi</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- 1. TAMPILAN PROFIL SEKOLAH -->
+    <section id="view-profil" class="view-section active">
+      <div class="panel">
+        <div class="profil-hero-banner">
+          <img
+            id="profilSchoolImg"
+            class="school-bg"
+            src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1600&q=80"
+            alt="Gedung SMP IT Tunas Cendekia Mataram"
+          />
+          <div class="profil-hero-shade">
+            <div class="profil-logo-big" id="profilLogoBig">TC</div>
+            <div class="profil-hero-text">
+              <span class="sec-tag" style="background:rgba(212,164,55,0.22); color:#f5d87e;">Profil Sekolah</span>
+              <h1 id="profilTitle">SMP IT Tunas Cendekia Mataram</h1>
+              <p id="profilTagline">
+                Lembaga Pendidikan Islam Terpadu di Kota Mataram yang memadukan pembinaan Al-Qur'an, adab Islami, prestasi akademik, dan pengembangan bakat ekstrakurikuler siswa.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar-row">
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <button type="button" class="btn-gold" onclick="switchView('eskul')">Lihat Daftar Eskul</button>
+            <button type="button" class="btn-navy" onclick="openLocationView()">📍 Lokasi SMP IT Tunas Cendekia</button>
+          </div>
+          <button type="button" class="btn-navy" onclick="openProfilModal()">⚙ Ubah Logo, Foto &amp; Keterangan Sekolah</button>
+        </div>
+
+        <div class="profil-grid">
+          <div class="info-box">
+            <h3>Tentang SMP IT Tunas Cendekia Mataram</h3>
+            <p id="profilDesc" style="margin-bottom:10px;">
+              SMP IT Tunas Cendekia Mataram berkomitmen menghadirkan lingkungan belajar yang nyaman, aman, dan Qur'ani. Peserta didik dibimbing tidak hanya dalam pencapaian akademik, tetapi juga pembiasaan ibadah harian, hafalan Al-Qur'an, serta pengembangan minat bakat seperti Kempo, Menggambar, Pramuka, dan Sains.
+            </p>
+            <ul>
+              <li><strong>Kurikulum Terpadu:</strong> Pendidikan Nasional dipadukan dengan nilai-nilai keislaman &amp; tahfidz.</li>
+              <li><strong>Pembinaan Karakter:</strong> Penanaman adab kepada orang tua, guru, dan sesama.</li>
+              <li><strong>Pengembangan Bakat:</strong> Beragam ekstrakurikuler aktif sesuai minat siswa.</li>
+            </ul>
+          </div>
+
+          <div class="info-box">
+            <h3>Identitas Singkat Sekolah</h3>
+            <ul>
+              <li><strong>Nama Sekolah:</strong> SMP IT Tunas Cendekia Mataram</li>
+              <li><strong>Alamat:</strong> <span id="profilAlamatShort">Kota Mataram, Nusa Tenggara Barat</span></li>
+              <li><strong>Program Utama:</strong> Tahfidz Al-Qur'an, Bina Pribadi Islami, &amp; Akademik</li>
+              <li><strong>Ekstrakurikuler:</strong> Menggambar, Kempo, Tahfidz, Pramuka, Sains &amp; Robotik</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="quick-nav-cards">
+          <div class="quick-card" onclick="switchView('eskul')">
+            <span class="qc-icon">🥋</span>
+            <strong>Ekstrakurikuler</strong>
+            <span>Klik untuk lihat Menggambar, Kempo, dll</span>
+          </div>
+          <div class="quick-card" onclick="switchView('kegiatan')">
+            <span class="qc-icon">📸</span>
+            <strong>Foto Kegiatan</strong>
+            <span>Bisa tambah foto langsung tanpa koding</span>
+          </div>
+          <div class="quick-card" onclick="switchView('kalender')">
+            <span class="qc-icon">📅</span>
+            <strong>Kalender Sekolah</strong>
+            <span>Jadwal ujian, wisuda &amp; kegiatan</span>
+          </div>
+          <div class="quick-card" onclick="openLocationView()">
+            <span class="qc-icon">📍</span>
+            <strong>Lokasi Maps</strong>
+            <span>Langsung ke titik lokasi sekolah</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TAMPILAN EKSTRAKURIKULER (KLIK PER ESKUL UNTUK DETAIL) -->
+    <section id="view-eskul" class="view-section">
+      <div class="panel">
+        <span class="sec-tag">Bakat &amp; Minat Siswa</span>
+        <h2 class="sec-title">Ekstrakurikuler SMP IT Tunas Cendekia</h2>
+        <p class="sec-sub">
+          Klik pada salah satu kartu ekstrakurikuler (seperti <strong>Menggambar</strong>, <strong>Kempo</strong>, <strong>Tahfidz</strong>, dan lainnya) untuk membuka informasi jadwal latihan, pembina, dan capaian kegiatan.
+        </p>
+
+        <div class="eskul-grid" id="eskulGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3. GALERI FOTO KEGIATAN (TAMBAH FOTO TANPA UBAH KODINGAN) -->
+    <section id="view-kegiatan" class="view-section">
+      <div class="panel">
+        <div class="toolbar-row">
+          <div>
+            <span class="sec-tag">Dokumentasi Sekolah</span>
+            <h2 class="sec-title">Galeri Foto Kegiatan</h2>
+          </div>
+          <button type="button" class="btn-gold" onclick="toggleAddPhotoForm()">+ Tambah Foto Kegiatan</button>
+        </div>
+        <p class="sec-sub">
+          Tambahkan foto kegiatan baru langsung dari tombol di atas tanpa perlu mengubah kode HTML.
+        </p>
+
+        <!-- Form Tambah Foto Tanpa Koding -->
+        <div class="add-photo-box" id="addPhotoBox">
+          <h3 style="font-size:1rem; color:var(--navy); margin-bottom:12px;">Tambah Dokumentasi Kegiatan Baru</h3>
+          <form onsubmit="submitNewActivityPhoto(event)">
+            <div class="form-2col" style="margin-bottom:12px;">
+              <div>
+                <label class="field-label" for="actTitle">Judul Kegiatan *</label>
+                <input type="text" id="actTitle" class="form-control" placeholder="Contoh: Latihan Kempo & Ujian Sabuk" required />
+              </div>
+              <div>
+                <label class="field-label" for="actDate">Tanggal Kegiatan *</label>
+                <input type="date" id="actDate" class="form-control" required />
+              </div>
+              <div>
+                <label class="field-label" for="actFile">Pilih File Foto (dari HP/Komputer)</label>
+                <input type="file" id="actFile" accept="image/*" class="form-control" />
+              </div>
+              <div>
+                <label class="field-label" for="actUrl">Atau Masukkan Link / Nama File Foto</label>
+                <input type="text" id="actUrl" class="form-control" placeholder="Contoh: kegiatan1.jpg atau https://..." />
+              </div>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label class="field-label" for="actDesc">Keterangan Singkat Kegiatan</label>
+              <input type="text" id="actDesc" class="form-control" placeholder="Deskripsi singkat kegiatan siswa..." />
+            </div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="submit" class="btn-gold">Simpan Foto ke Galeri</button>
+              <button type="button" class="btn-navy" onclick="toggleAddPhotoForm()">Batal</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="eskul-grid" id="activityGalleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- 4. KALENDER JADWAL SEKOLAH -->
+    <section id="view-kalender" class="view-section">
+      <div class="panel">
+        <div class="toolbar-row">
+          <div>
+            <span class="sec-tag">Agenda Akademik &amp; Kesiswaan</span>
+            <h2 class="sec-title">Kalender Jadwal Sekolah</h2>
+          </div>
+          <button type="button" class="btn-gold" onclick="toggleAddEventForm()">+ Tambah Jadwal</button>
+        </div>
+        <p class="sec-sub">
+          Klik tanggal yang bertanda titik emas untuk melihat jadwal kegiatan sekolah pada tanggal tersebut.
+        </p>
+
+        <!-- Form Tambah Jadwal Tanpa Koding -->
+        <div class="add-photo-box" id="addEventBox">
+          <h3 style="font-size:1rem; color:var(--navy); margin-bottom:12px;">Tambah Jadwal ke Kalender Sekolah</h3>
+          <form onsubmit="submitNewSchedule(event)">
+            <div class="form-2col" style="margin-bottom:12px;">
+              <div>
+                <label class="field-label" for="evDate">Tanggal *</label>
+                <input type="date" id="evDate" class="form-control" required />
+              </div>
+              <div>
+                <label class="field-label" for="evTitle">Nama Agenda / Kegiatan *</label>
+                <input type="text" id="evTitle" class="form-control" placeholder="Contoh: Ujian Hafalan Pra-Wisuda" required />
+              </div>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label class="field-label" for="evNote">Keterangan Waktu &amp; Tempat</label>
+              <input type="text" id="evNote" class="form-control" placeholder="Contoh: Pukul 07.30 WITA di Aula Sekolah" />
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button type="submit" class="btn-gold">Simpan Jadwal</button>
+              <button type="button" class="btn-navy" onclick="toggleAddEventForm()">Batal</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="cal-layout">
+          <div class="cal-box">
+            <div class="cal-header">
+              <button type="button" class="cal-nav-btn" onclick="changeMonth(-1)">◀</button>
+              <div class="cal-month-title" id="calMonthLabel">Desember 2026</div>
+              <button type="button" class="cal-nav-btn" onclick="changeMonth(1)">▶</button>
+            </div>
+            <div class="cal-weekdays">
+              <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
+            </div>
+            <div class="cal-days" id="calDaysGrid"></div>
+          </div>
+
+          <div>
+            <h3 style="font-size:1rem; color:var(--navy); margin-bottom:10px;" id="agendaSideTitle">Daftar Jadwal Bulan Ini</h3>
+            <div class="agenda-list" id="agendaList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. DAFTAR BIAYA -->
+    <section id="view-biaya" class="view-section">
+      <div class="panel">
+        <span class="sec-tag">Informasi Pembiayaan</span>
+        <h2 class="sec-title">Daftar Biaya Pendidikan</h2>
+        <p class="sec-sub">Rincian komponen biaya sekolah SMP IT Tunas Cendekia Mataram.</p>
+
+        <div id="feeListContainer"></div>
+
+        <div class="fee-total-bar">
+          <div>
+            <div style="font-size:0.88rem; color:var(--gold-light); font-weight:700;">Estimasi Total Komponen Biaya</div>
+            <div style="font-size:0.8rem; color:#dce6f5;">Hubungi panitia PPDB untuk rincian gelombang pendaftaran</div>
+          </div>
+          <div style="font-family:'Cinzel', serif; font-size:1.25rem; font-weight:800;" id="feeTotalVal">Rp 0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LOKASI SEKOLAH (MAPS) -->
+    <section id="view-lokasi" class="view-section">
+      <div class="panel">
+        <span class="sec-tag">Peta &amp; Navigasi</span>
+        <h2 class="sec-title">Lokasi SMP IT Tunas Cendekia Mataram</h2>
+        <p class="sec-sub">
+          Tampilan peta lokasi sekolah. Klik tombol <strong>Buka di Aplikasi Google Maps</strong> untuk langsung memulai navigasi rute menuju sekolah.
+        </p>
+
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; background:#fff; border:1px solid rgba(12,36,68,0.14); border-radius:18px; padding:16px 18px;">
+          <div>
+            <strong style="display:block; color:var(--navy); font-size:1rem;">SMP IT Tunas Cendekia Mataram</strong>
+            <span style="font-size:0.88rem; color:var(--text-muted);" id="lokasiAddressLabel">Kota Mataram, Nusa Tenggara Barat</span>
+          </div>
+          <a
+            id="openGmapsDirectBtn"
+            href="https://www.google.com/maps/search/?api=1&query=SMP+IT+Tunas+Cendekia+Mataram"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-gold"
+          >
+            📍 Buka di Aplikasi Google Maps
+          </a>
+        </div>
+
+        <div class="map-embed-wrap">
+          <iframe
+            id="gmapsIframe"
+            title="Peta Lokasi SMP IT Tunas Cendekia Mataram"
+            src="https://maps.google.com/maps?q=SMP%20IT%20Tunas%20Cendekia%20Mataram&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    SMP IT Tunas Cendekia Mataram • Web Profil Sekolah Interaktif
+  </footer>
+
+  <!-- MODAL DETAIL PER ESKUL -->
+  <div class="modal-backdrop" id="eskulModal" onclick="if(event.target===this) closeEskulModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span class="sec-tag" style="margin:0;">Detail Ekstrakurikuler</span>
+        <button type="button" class="close-btn" onclick="closeEskulModal()">✕</button>
+      </div>
+      <img id="mdEskulImg" class="eskul-detail-img" src="" alt="" />
+      <h2 id="mdEskulTitle" style="font-family:'Cinzel', serif; color:var(--navy); font-size:1.35rem; margin-bottom:6px;"></h2>
+      <p id="mdEskulDesc" style="font-size:0.9rem; color:var(--text-dark); margin-bottom:10px;"></p>
+
+      <div class="detail-meta-grid">
+        <div class="detail-pill">
+          <strong>Jadwal Latihan</strong>
+          <span id="mdEskulSchedule"></span>
+        </div>
+        <div class="detail-pill">
+          <strong>Pembina / Pelatih</strong>
+          <span id="mdEskulCoach"></span>
+        </div>
+        <div class="detail-pill">
+          <strong>Lokasi Kegiatan</strong>
+          <span id="mdEskulPlace"></span>
+        </div>
+        <div class="detail-pill">
+          <strong>Target &amp; Prestasi</strong>
+          <span id="mdEskulGoal"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL UBAH PROFIL & LOGO -->
+  <div class="modal-backdrop" id="profilModal" onclick="if(event.target===this) closeProfilModal()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <strong style="color:var(--navy);">Pengaturan Profil &amp; Logo Sekolah</strong>
+        <button type="button" class="close-btn" onclick="closeProfilModal()">✕</button>
+      </div>
+      <div style="display:grid; gap:12px;">
+        <div>
+          <label class="field-label" for="inpLogoFile">Upload Logo Sekolah (dari HP/Komputer)</label>
+          <input type="file" id="inpLogoFile" accept="image/*" class="form-control" />
+        </div>
+        <div>
+          <label class="field-label" for="inpLogoUrl">Atau Nama File / Link Logo Sekolah</label>
+          <input type="text" id="inpLogoUrl" class="form-control" placeholder="Contoh: logo-sekolah.png" />
+        </div>
+        <div>
+          <label class="field-label" for="inpSchoolImgFile">Upload Foto Gedung Sekolah</label>
+          <input type="file" id="inpSchoolImgFile" accept="image/*" class="form-control" />
+        </div>
+        <div>
+          <label class="field-label" for="inpSchoolImgUrl">Atau Nama File / Link Foto Sekolah</label>
+          <input type="text" id="inpSchoolImgUrl" class="form-control" placeholder="Contoh: gedung-sekolah.jpg" />
+        </div>
+        <div>
+          <label class="field-label" for="inpProfilDesc">Keterangan Profil Sekolah</label>
+          <textarea id="inpProfilDesc" rows="3" class="form-control"></textarea>
+        </div>
+        <div>
+          <label class="field-label" for="inpMapsDirect">Link Google Maps Lokasi Sekolah</label>
+          <input type="text" id="inpMapsDirect" class="form-control" />
+        </div>
+        <button type="button" class="btn-gold" onclick="saveProfilSettings()">Simpan Pengaturan Profil</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_MAPS_LINK = "https://www.google.com/maps/search/?api=1&query=SMP+IT+Tunas+Cendekia+Mataram";
+    const DEFAULT_SCHOOL_IMG = "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1600&q=80";
+
+    const ESKUL_LIST = [
+      {
+        id: "menggambar",
+        name: "Menggambar & Seni Rupa",
+        category: "Seni & Kreativitas",
+        shortDesc: "Mengasah imajinasi visual, teknik sketsa, kaligrafi, dan ilustrasi Islami.",
+        fullDesc: "Ekstrakurikuler Menggambar melatih kepekaan estetika, teknik pewarnaan, sketsa pemandangan, serta seni kaligrafi dan desain poster edukatif untuk mengikuti lomba seni tingkat pelajar.",
+        schedule: "Setiap Sabtu, Pukul 08.30 – 10.00 WITA",
+        coach: "Pembina Seni Rupa SMP IT",
+        place: "Ruang Kelas Seni & Galeri",
+        goal: "Karya pameran sekolah & lomba melukis/kaligrafi",
+        img: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        id: "kempo",
+        name: "Shorinji Kempo",
+        category: "Bela Diri & Disiplin",
+        shortDesc: "Pembinaan fisik, mental tangguh, sportivitas, dan teknik bela diri Kempo.",
+        fullDesc: "Ekstrakurikuler Kempo membentuk kedisiplinan, keberanian, pengendalian diri, serta ketangkasan fisik siswa melalui latihan teknik dasar (kihon), pasangan (embuk), dan persiapan kejuaraan.",
+        schedule: "Setiap Jumat & Sabtu Sore, Pukul 15.30 – 17.00 WITA",
+        coach: "Senpai / Pelatih Kempo Mataram",
+        place: "Lapangan Utama SMP IT Tunas Cendekia",
+        goal: "Ujian kenaikan tingkat (kyu) & kejuaraan antar pelajar",
+        img: "https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        id: "tahfidz",
+        name: "Tahfidz & Tilawah Al-Qur'an",
+        category: "Keislaman",
+        shortDesc: "Penguatan hafalan Al-Qur'an, tahsin tajwid, dan seni tilawah.",
+        fullDesc: "Program pendalaman hafalan Al-Qur'an di luar jam reguler untuk memantapkan kelancaran setoran juz, persiapan ujian pra-wisuda, serta musabaqah hifdzil Qur'an.",
+        schedule: "Senin – Kamis, Pukul 14.30 – 15.30 WITA",
+        coach: "Tim Musyrif/ah Tahfidz",
+        place: "Mushalla / Ruang Tahfidz",
+        goal: "Target hafalan bertahap & Wisuda Al-Qur'an",
+        img: "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        id: "pramuka",
+        name: "Pramuka SIT",
+        category: "Kepemimpinan",
+        shortDesc: "Melatih kemandirian, kerja sama regu, tali-temali, dan ketangkasan alam.",
+        fullDesc: "Kegiatan kepanduan Sekolah Islam Terpadu yang menumbuhkan jiwa kepemimpinan, tanggung jawab, cinta alam, serta kesiapsiagaan siswa.",
+        schedule: "Setiap Sabtu, Pukul 07.30 – 09.30 WITA",
+        coach: "Pembina Gudep SMP IT",
+        place: "Halaman Sekolah",
+        goal: "Kemah Ukhuwah & Jambore SIT",
+        img: "https://images.unsplash.com/photo-1526976668912-1a811878dd37?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        id: "robotik",
+        name: "Sains & Robotik",
+        category: "Teknologi",
+        shortDesc: "Eksperimen sains terapan, logika pemrograman dasar, dan perakitan robotik.",
+        fullDesc: "Wadah bagi siswa yang gemar bereksperimen di bidang IPA, elektronika dasar, dan perakitan mekanik sederhana untuk melatih pemecahan masalah.",
+        schedule: "Setiap Rabu, Pukul 14.30 – 16.00 WITA",
+        coach: "Pembina Klub Sains",
+        place: "Laboratorium IPA / Komputer",
+        goal: "Proyek inovasi siswa & olimpiade sains",
+        img: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        id: "futsal",
+        name: "Futsal & Olahraga",
+        category: "Olahraga",
+        shortDesc: "Menjaga kebugaran jasmani, kekompakan tim, dan strategi permainan.",
+        fullDesc: "Latihan teknik dasar menggiring bola, umpan, kerja sama tim, dan uji tanding persahabatan antar sekolah.",
+        schedule: "Setiap Kamis Sore, Pukul 15.30 – 17.00 WITA",
+        coach: "Guru PJOK",
+        place: "Lapangan Olahraga",
+        goal: "Turnamen futsal tingkat SMP",
+        img: "https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1000&q=80"
+      }
+    ];
+
+    const DEFAULT_ACTIVITIES = [
+      {
+        title: "Lingkungan Belajar SMP IT Tunas Cendekia",
+        date: "2026-11-15",
+        desc: "Suasana gedung dan halaman sekolah yang bersih serta nyaman untuk kegiatan belajar.",
+        img: DEFAULT_SCHOOL_IMG
+      },
+      {
+        title: "Latihan Rutin Ekstrakurikuler Kempo",
+        date: "2026-11-21",
+        desc: "Siswa berlatih teknik dasar dan kedisiplinan bersama pelatih.",
+        img: "https://images.unsplash.com/photo-1555597673-b21d5c935865?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        title: "Kelas Kreativitas Menggambar & Seni",
+        date: "2026-11-28",
+        desc: "Pengembangan bakat menggambar dan ilustrasi karya siswa.",
+        img: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1000&q=80"
+      }
+    ];
+
+    const DEFAULT_SCHEDULES = [
+      { date: "2026-12-08", title: "Ujian Hafalan Pra-Wisuda Al-Qur'an (Hari 1)", note: "Pukul 07.30 WITA • Lingkungan Sekolah" },
+      { date: "2026-12-09", title: "Ujian Hafalan Pra-Wisuda Al-Qur'an (Hari 2)", note: "Pukul 07.30 WITA • Lingkungan Sekolah" },
+      { date: "2026-12-12", title: "Wisuda Al-Qur'an Tahun 2026", note: "Pukul 07.00 – 11.00 WITA • BPMP Provinsi NTB" },
+      { date: "2026-12-19", title: "Penerimaan Rapor Semester Ganjil", note: "Pukul 08.00 WITA • Ruang Kelas Masing-Masing" }
+    ];
+
+    const DEFAULT_FEES = [
+      { name: "Biaya Pendaftaran / Formulir", note: "Administrasi awal pendaftaran peserta didik baru", nominal: 250000 },
+      { name: "Dana Pengembangan Pendidikan (DPP)", note: "Dukungan sarana prasarana & pengembangan sekolah", nominal: 2500000 },
+      { name: "Seragam & Atribut Sekolah", note: "Paket seragam harian, olahraga, dan identitas eskul", nominal: 950000 },
+      { name: "SPP Bulanan", note: "Biaya penyelenggaraan pembelajaran bulanan", nominal: 450000 }
+    ];
+
+    const MONTHS_ID = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
+    ];
+
+    let currentYear = 2026;
+    let currentMonth = 11; // Desember (0-indexed)
+    let selectedDateStr = null;
+
+    function getAppData() {
+      try {
+        const saved = JSON.parse(localStorage.getItem("smpit_tc_full_app") || "{}");
+        return {
+          logo: saved.logo || "",
+          schoolImg: saved.schoolImg || DEFAULT_SCHOOL_IMG,
+          desc: saved.desc || "SMP IT Tunas Cendekia Mataram berkomitmen menghadirkan lingkungan belajar yang nyaman, aman, dan Qur'ani. Peserta didik dibimbing tidak hanya dalam pencapaian akademik, tetapi juga pembiasaan ibadah harian, hafalan Al-Qur'an, serta pengembangan minat bakat seperti Kempo, Menggambar, Pramuka, dan Sains.",
+          mapsLink: saved.mapsLink || DEFAULT_MAPS_LINK,
+          activities: Array.isArray(saved.activities) && saved.activities.length ? saved.activities : DEFAULT_ACTIVITIES,
+          schedules: Array.isArray(saved.schedules) && saved.schedules.length ? saved.schedules : DEFAULT_SCHEDULES
+        };
+      } catch {
+        return {
+          logo: "",
+          schoolImg: DEFAULT_SCHOOL_IMG,
+          desc: "SMP IT Tunas Cendekia Mataram berkomitmen menghadirkan lingkungan belajar yang nyaman, aman, dan Qur'ani.",
+          mapsLink: DEFAULT_MAPS_LINK,
+          activities: DEFAULT_ACTIVITIES,
+          schedules: DEFAULT_SCHEDULES
+        };
+      }
+    }
+
+    function saveAppData(partial) {
+      const current = getAppData();
+      const updated = { ...current, ...partial };
+      localStorage.setItem("smpit_tc_full_app", JSON.stringify(updated));
+    }
+
+    /* Navigasi Antar Bagian */
+    function switchView(viewName) {
+      document.querySelectorAll(".view-section").forEach(sec => sec.classList.remove("active"));
+      const target = document.getElementById("view-" + viewName);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.view === viewName);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openLocationView() {
+      switchView("lokasi");
+    }
+
+    /* Render Profil */
+    function renderProfil() {
+      const data = getAppData();
+      document.getElementById("profilSchoolImg").src = data.schoolImg;
+      document.getElementById("profilDesc").textContent = data.desc;
+      document.getElementById("openGmapsDirectBtn").href = data.mapsLink;
+
+      const navLogo = document.getElementById("navLogoWrap");
+      const bigLogo = document.getElementById("profilLogoBig");
+      if (data.logo) {
+        navLogo.innerHTML = `<img src="${data.logo}" alt="Logo SMP IT Tunas Cendekia" />`;
+        bigLogo.innerHTML = `<img src="${data.logo}" alt="Logo SMP IT Tunas Cendekia" />`;
+      } else {
+        navLogo.textContent = "TC";
+        bigLogo.textContent = "TC";
+      }
+    }
+
+    /* Render Eskul & Modal Detail */
+    function renderEskul() {
+      const grid = document.getElementById("eskulGrid");
+      grid.innerHTML = ESKUL_LIST.map(item => `
+        <article class="eskul-card" onclick="openEskulModal('${item.id}')">
+          <div class="eskul-thumb">
+            <img src="${item.img}" alt="${item.name}" loading="lazy" />
+            <span class="eskul-badge">${item.category}</span>
+          </div>
+          <div class="eskul-body">
+            <div>
+              <h3>${item.name}</h3>
+              <p>${item.shortDesc}</p>
+            </div>
+            <span class="eskul-cta-text">Klik untuk lihat detail jadwal &amp; info →</span>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function openEskulModal(id) {
+      const item = ESKUL_LIST.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById("mdEskulImg").src = item.img;
+      document.getElementById("mdEskulTitle").textContent = item.name;
+      document.getElementById("mdEskulDesc").textContent = item.fullDesc;
+      document.getElementById("mdEskulSchedule").textContent = item.schedule;
+      document.getElementById("mdEskulCoach").textContent = item.coach;
+      document.getElementById("mdEskulPlace").textContent = item.place;
+      document.getElementById("mdEskulGoal").textContent = item.goal;
+      document.getElementById("eskulModal").classList.add("open");
+    }
+
+    function closeEskulModal() {
+      document.getElementById("eskulModal").classList.remove("open");
+    }
+
+    /* Galeri Kegiatan & Tambah Foto Tanpa Koding */
+    function toggleAddPhotoForm() {
+      document.getElementById("addPhotoBox").classList.toggle("open");
+    }
+
+    function renderActivities() {
+      const data = getAppData();
+      const grid = document.getElementById("activityGalleryGrid");
+      grid.innerHTML = data.activities.map((act, idx) => `
+        <article class="photo-card">
+          <button type="button" class="del-mini-btn" onclick="deleteActivity(${idx})">Hapus</button>
+          <div class="eskul-thumb">
+            <img src="${act.img}" alt="${act.title}" loading="lazy" />
+            <span class="eskul-badge">${act.date || "Kegiatan"}</span>
+          </div>
+          <div class="eskul-body">
+            <div>
+              <h3>${act.title}</h3>
+              <p>${act.desc || ""}</p>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function submitNewActivityPhoto(e) {
+      e.preventDefault();
+      const title = document.getElementById("actTitle").value.trim();
+      const date = document.getElementById("actDate").value;
+      const desc = document.getElementById("actDesc").value.trim();
+      const urlVal = document.getElementById("actUrl").value.trim();
+      const fileInput = document.getElementById("actFile");
+
+      let imgSrc = urlVal || DEFAULT_SCHOOL_IMG;
+      if (fileInput.files && fileInput.files[0]) {
+        imgSrc = await readFileAsDataURL(fileInput.files[0]);
+      }
+
+      const data = getAppData();
+      const updated = [{ title, date, desc, img: imgSrc }, ...data.activities];
+      saveAppData({ activities: updated });
+
+      e.target.reset();
+      toggleAddPhotoForm();
+      renderActivities();
+    }
+
+    function deleteActivity(index) {
+      const data = getAppData();
+      const updated = data.activities.filter((_, i) => i !== index);
+      saveAppData({ activities: updated });
+      renderActivities();
+    }
+
+    /* Kalender Jadwal Sekolah */
+    function toggleAddEventForm() {
+      document.getElementById("addEventBox").classList.toggle("open");
+    }
+
+    function changeMonth(delta) {
+      currentMonth += delta;
+      if (currentMonth < 0) {
+        currentMonth = 11;
+        currentYear--;
+      } else if (currentMonth > 11) {
+        currentMonth = 0;
+        currentYear++;
+      }
+      selectedDateStr = null;
+      renderCalendar();
+    }
+
+    function pad2(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function renderCalendar() {
+      const data = getAppData();
+      document.getElementById("calMonthLabel").textContent = `${MONTHS_ID[currentMonth]} ${currentYear}`;
+
+      const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+      const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const prefix = `${currentYear}-${pad2(currentMonth + 1)}`;
+
+      const monthEvents = data.schedules.filter(ev => ev.date && ev.date.startsWith(prefix));
+      const eventDates = new Set(monthEvents.map(ev => ev.date));
+
+      const daysGrid = document.getElementById("calDaysGrid");
+      let html = "";
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="cal-day empty"></div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const fullDate = `${prefix}-${pad2(d)}`;
+        const hasEv = eventDates.has(fullDate) ? "has-event" : "";
+        const isSel = selectedDateStr === fullDate ? "selected" : "";
+        html += `<button type="button" class="cal-day ${hasEv} ${isSel}" onclick="selectCalDate('${fullDate}')">${d}</button>`;
+      }
+      daysGrid.innerHTML = html;
+
+      const listEl = document.getElementById("agendaList");
+      const sideTitle = document.getElementById("agendaSideTitle");
+
+      const shownEvents = selectedDateStr
+        ? data.schedules.filter(ev => ev.date === selectedDateStr)
+        : monthEvents;
+
+      sideTitle.textContent = selectedDateStr
+        ? `Jadwal Tanggal ${selectedDateStr}`
+        : `Daftar Jadwal ${MONTHS_ID[currentMonth]} ${currentYear}`;
+
+      if (!shownEvents.length) {
+        listEl.innerHTML = `<div class="agenda-card"><p>Belum ada agenda tercatat pada pilihan tanggal ini.</p></div>`;
+      } else {
+        listEl.innerHTML = shownEvents.map(ev => `
+          <div class="agenda-card">
+            <div class="agenda-date">📅 ${ev.date}</div>
+            <h4>${ev.title}</h4>
+            <p>${ev.note || ""}</p>
+          </div>
+        `).join("");
+      }
+    }
+
+    function selectCalDate(dateStr) {
+      selectedDateStr = selectedDateStr === dateStr ? null : dateStr;
+      renderCalendar();
+    }
+
+    function submitNewSchedule(e) {
+      e.preventDefault();
+      const date = document.getElementById("evDate").value;
+      const title = document.getElementById("evTitle").value.trim();
+      const note = document.getElementById("evNote").value.trim();
+
+      const data = getAppData();
+      const updated = [...data.schedules, { date, title, note }].sort((a, b) => a.date.localeCompare(b.date));
+      saveAppData({ schedules: updated });
+
+      const parts = date.split("-");
+      if (parts.length === 3) {
+        currentYear = Number(parts[0]);
+        currentMonth = Number(parts[1]) - 1;
+        selectedDateStr = date;
+      }
+
+      e.target.reset();
+      toggleAddEventForm();
+      renderCalendar();
+    }
+
+    /* Daftar Biaya */
+    function renderFees() {
+      const box = document.getElementById("feeListContainer");
+      let total = 0;
+      box.innerHTML = DEFAULT_FEES.map(f => {
+        total += f.nominal;
+        return `
+          <div class="fee-item">
+            <div>
+              <strong style="display:block; color:var(--navy); font-size:0.94rem;">${f.name}</strong>
+              <span style="font-size:0.82rem; color:var(--text-muted);">${f.note}</span>
+            </div>
+            <div class="fee-price">Rp ${f.nominal.toLocaleString("id-ID")}</div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("feeTotalVal").textContent = "Rp " + total.toLocaleString("id-ID");
+    }
+
+    /* Pengaturan Profil & Logo */
+    function openProfilModal() {
+      const data = getAppData();
+      document.getElementById("inpLogoUrl").value = data.logo.startsWith("data:") ? "" : data.logo;
+      document.getElementById("inpSchoolImgUrl").value = data.schoolImg.startsWith("data:") ? "" : data.schoolImg;
+      document.getElementById("inpProfilDesc").value = data.desc;
+      document.getElementById("inpMapsDirect").value = data.mapsLink;
+      document.getElementById("profilModal").classList.add("open");
+    }
+
+    function closeProfilModal() {
+      document.getElementById("profilModal").classList.remove("open");
+    }
+
+    async function saveProfilSettings() {
+      const current = getAppData();
+      const logoFile = document.getElementById("inpLogoFile");
+      const schoolFile = document.getElementById("inpSchoolImgFile");
+
+      let logo = document.getElementById("inpLogoUrl").value.trim() || current.logo;
+      if (logoFile.files && logoFile.files[0]) {
+        logo = await readFileAsDataURL(logoFile.files[0]);
+      }
+
+      let schoolImg = document.getElementById("inpSchoolImgUrl").value.trim() || current.schoolImg;
+      if (schoolFile.files && schoolFile.files[0]) {
+        schoolImg = await readFileAsDataURL(schoolFile.files[0]);
+      }
+
+      const desc = document.getElementById("inpProfilDesc").value.trim() || current.desc;
+      const mapsLink = document.getElementById("inpMapsDirect").value.trim() || DEFAULT_MAPS_LINK;
+
+      saveAppData({ logo, schoolImg, desc, mapsLink });
+      renderProfil();
+      closeProfilModal();
+    }
+
+    /* Inisialisasi */
+    renderProfil();
+    renderEskul();
+    renderActivities();
+    renderCalendar();
+    renderFees();
+  </script>
+</body>
+</html
